@@ -1,8 +1,17 @@
---- layout: default ---
-{% if page.collection == 'projects' %} ← All projects {% endif %}
-{{ page.title | escape }}
-{% if page.description %}
-{{ page.description | escape }}
-
-{% endif %}
-{{ content }}
+---
+layout: default
+---
+{% include base_path %}
+<link rel="stylesheet" href="{{ base_path }}/assets/css/projects.css">
+<div id="main" class="projects-shell" role="main">
+  {% if page.collection == 'projects' %}
+  <a class="project-back" href="{{ base_path }}/projects/">&larr; All projects</a>
+  {% else %}
+  <header class="projects-header">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+  </header>
+  {% endif %}
+  {{ content }}
+</div>
+<script src="{{ base_path }}/assets/js/projects.js" defer></script>

@@ -1,14 +1,12 @@
-{% assign project = include.project %}
-{% if project.featured and project.gallery.size > 0 %} {% for media in project.gallery limit:3 %} {% if media.type == 'video' %}  {% else %} {{ media.alt | default: project.title | escape }} {% endif %} {% endfor %} {% elsif project.thumbnail %} {{ project.thumbnail_alt | default: project.title | escape }} {% else %}
-{{ project.title | escape }}
-{% endif %} See Project →
-{{ project.title | escape }}
-{% if project.tags.size > 0 %}
-{% for tag in project.tags %}
-#{{ tag | escape }}
-{% endfor %}
-{% endif %}
-{% if project.description %}
-{{ project.description | escape }}
-
-{% endif %}
+{% include base_path %}
+{% assign p = include.project %}
+<li class="pcard" data-preview="{{ base_path }}{{ p.card_video }}">
+  <a class="pcard-link" href="{{ base_path }}{{ p.url }}">
+    <div class="pcard-visual" aria-hidden="true"></div>
+    <div class="pcard-media" aria-hidden="true" data-poster="{{ base_path }}{{ p.card_poster }}"></div>
+    <ul class="pkw pcard-kw" aria-label="Keywords">{% for k in p.keywords %}<li>{{ k | escape }}</li>{% endfor %}</ul>
+    <h2 class="pcard-title">{{ p.title | escape }}</h2>
+    {% if p.card_summary %}<p class="pcard-sum">{{ p.card_summary | escape }}</p>{% endif %}
+    <span class="pcard-more">View project <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</li>

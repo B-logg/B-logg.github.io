@@ -1,5 +1,12 @@
---- layout: projects title: "Projects" description: "Research and development projects in artificial intelligence." permalink: /projects/ author_profile: false --- {% assign projects = site.projects | sort: 'order' %}
-{% for project in projects %} {% include project-card.html project=project %} {% else %}
-Projects will be added soon.
-
-{% endfor %}
+---
+layout: projects
+title: "Projects"
+description: "Research projects on world models and planning for robot manipulation. Hover over a card to preview it; click to open the project page."
+permalink: /projects/
+author_profile: false
+---
+{% assign projects = site.projects | sort: 'order' %}
+<ul class="pgrid">
+{% for project in projects %}{% include project-card.html project=project %}{% endfor %}
+</ul>
+{% if projects.size == 0 %}<p class="projects-empty">Projects will be added soon.</p>{% endif %}

@@ -1,20 +1,28 @@
---- layout: projects ---
-{% if page.tags.size > 0 %}
-{% for tag in page.tags %}
-#{{ tag | escape }}
-{% endfor %}
-{% endif %} {% if page.period or page.role or page.team %}
-{% if page.period %}
-Period
-{{ page.period | escape }}
-{% endif %} {% if page.role %}
-My role
-{{ page.role | escape }}
-{% endif %} {% if page.team %}
-Team
-{{ page.team | escape }}
-{% endif %}
-{% endif %} {% if page.github_url or page.demo_url or page.paper_url %}
-{% if page.github_url %}GitHub ↗{% endif %} {% if page.demo_url %}Demo ↗{% endif %} {% if page.paper_url %}Paper ↗{% endif %}
-{% endif %} {% if page.thumbnail %} {{ page.thumbnail_alt | default: page.title | escape }} {% endif %}
-{{ content }}
+---
+layout: projects
+---
+{% include base_path %}
+<article class="project-page">
+  <header class="project-head">
+    {% if page.keywords.size > 0 %}
+    <ul class="pkw" aria-label="Keywords">{% for k in page.keywords %}<li>{{ k | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p class="project-lede">{{ page.subtitle | escape }}</p>{% endif %}
+    {% if page.facts.size > 0 %}
+    <dl class="project-facts">{% for f in page.facts %}<div><dt>{{ f.label | escape }}</dt><dd>{{ f.value | escape }}</dd></div>{% endfor %}</dl>
+    {% endif %}
+  </header>
+  {% if page.hero_video %}
+  <figure class="project-hero">
+    <video autoplay muted loop playsinline preload="auto" poster="{{ base_path }}{{ page.hero_poster }}" aria-label="{{ page.hero_caption | escape }}">
+      <source src="{{ base_path }}{{ page.hero_video }}" type="video/mp4">
+    </video>
+    {% if page.hero_caption %}<figcaption>{{ page.hero_caption | escape }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="project-body">
+    {{ content }}
+  </div>
+  <a class="project-back project-back--end" href="{{ base_path }}/projects/">&larr; All projects</a>
+</article>
