@@ -118,6 +118,9 @@ html[data-theme="dark"] .projects-shell {
   transition: opacity 180ms ease-out;
 }
 .pcard.is-playing .pcard-media video { opacity: 1; }
+/* poster-only cards (no clip): pin the image right under the title so it fills the space the hidden summary leaves */
+.pcard:not([data-preview]) .pcard-media { background-position: 50% 0; transform-origin: 50% 0; }
+.pcard:not([data-preview]) .pcard-link::after { background: none; }
 .pcard-kw { grid-row: 1; grid-column: 1; }
 .pcard-title { grid-row: 2; grid-column: 1; }
 .pcard-sum { grid-row: 3; grid-column: 1; }

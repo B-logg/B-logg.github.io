@@ -4,7 +4,7 @@ subtitle: "Estimating where each tree species grows and how much carbon the fore
 order: 4
 keywords: ["Semantic Segmentation", "Regression", "U-Net"]
 card_summary: "Map tree species and per-pixel carbon stock from aerial forest images, first tried with a multimodal model and completed with a two-head U-Net."
-card_poster: /assets/projects/forest-carbon/card_poster.webp?v=2
+card_poster: /assets/projects/forest-carbon/card_poster.webp?v=3
 hero_image: /assets/projects/forest-carbon/hero.webp?v=2
 hero_caption: "One aerial forest tile, the predicted species map and the predicted carbon-stock map."
 facts:
