@@ -4,7 +4,7 @@ subtitle: "Encode once, answer many: a video's visual features are computed once
 order: 5
 keywords: ["Vision-Language Models", "Inference Efficiency", "Feature Caching", "Video QA"]
 card_summary: "Encode a video once, cache its visual features, and answer every later question without running the vision encoder again."
-card_poster: /assets/projects/vlm-encoding/card_poster.webp?v=4
+card_poster: /assets/projects/vlm-encoding/card_poster.webp?v=5
 hero_include: project-charts/p5_hero.html
 hero_caption: "Offline, frames are encoded once and cached; online, each question loads the cache and goes straight to the LLM."
 facts:
