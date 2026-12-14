@@ -224,6 +224,8 @@ html[data-theme="dark"] .projects-shell {
 .ptable th, .ptable td { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--pj-line); text-align: right; white-space: nowrap; }
 .ptable th:first-child, .ptable td:first-child { text-align: left; }
 .ptable thead th { color: var(--pj-muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; }
+/* the theme paints thead with --global-border-color, which is a light gray in dark mode: keep the header row dark there */
+html[data-theme="dark"] .ptable thead { background: var(--pj-chip-bg); border-bottom-color: var(--pj-line); }
 .ptable tr.is-ours td { font-weight: 700; }
 .ptable-wrap { overflow-x: auto; }
 
