@@ -4,8 +4,8 @@ subtitle: "An improved two-level planner: one world model imagines an intermedia
 order: 1
 keywords: ["World Model", "Hierarchical Planning", "Model Predictive Control", "Robot Manipulation"]
 card_summary: "One world model imagines the next subgoal and another plans the action that reaches it, solving episodes on which a flat planner fails."
-card_video: /assets/projects/hierarchical-planning/card.mp4
-card_poster: /assets/projects/hierarchical-planning/card_poster.webp
+card_video: /assets/projects/hierarchical-planning/card_v2.mp4
+card_poster: /assets/projects/hierarchical-planning/card_v2_poster.webp
 hero_video: /assets/projects/hierarchical-planning/hero.mp4
 hero_poster: /assets/projects/hierarchical-planning/hero_poster.webp
 hero_caption: "One held-out top-burner episode: same start state, goal image and step budget for every planner. Left to right: the demonstration (its last frame is the goal), a flat planner, the hierarchical planner with HWM's planning objective, and the hierarchical planner with our recipe. Of the three planners, only ours turns the burner knob, at step 19 of 30."
