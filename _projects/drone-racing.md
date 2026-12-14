@@ -4,10 +4,10 @@ subtitle: "A single world-model policy flies a self-built racing quadrotor throu
 order: 3
 keywords: ["World Model", "End-to-End Control", "Sim-to-Real", "Drone Racing"]
 card_summary: "One world-model policy replaces perception, planning and control: it flies a self-built quadrotor through racing gates from a gate mask and IMU, on top of a commercial flight controller."
-card_video: /assets/projects/drone-racing/card.mp4
-card_poster: /assets/projects/drone-racing/card_poster.webp
-hero_video: /assets/projects/drone-racing/hero.mp4
-hero_poster: /assets/projects/drone-racing/hero_poster.webp
+card_video: /assets/projects/drone-racing/card.mp4?v=2
+card_poster: /assets/projects/drone-racing/card_poster.webp?v=2
+hero_video: /assets/projects/drone-racing/hero.mp4?v=2
+hero_poster: /assets/projects/drone-racing/hero_poster.webp?v=2
 hero_caption: "The same policy in simulation (three laps) and on our quadrotor: autonomous take-off and passage through the first gate."
 facts:
   - label: "Type"
@@ -90,8 +90,8 @@ A gate counts only if the whole airframe passes inside its opening, and every fl
 ### Real flight
 
 <figure class="project-media">
-  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/projects/drone-racing/hero_poster.webp' | relative_url }}" aria-label="The final policy flying three laps in simulation, next to the second real flight of the same policy seen from an external camera and from the drone's own camera with the GateNet mask">
-    <source src="{{ '/assets/projects/drone-racing/hero.mp4' | relative_url }}" type="video/mp4">
+  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/projects/drone-racing/hero_poster.webp?v=2' | relative_url }}" aria-label="The final policy flying three laps in simulation, next to the second real flight of the same policy seen from an external camera and from the drone's own camera with the GateNet mask">
+    <source src="{{ '/assets/projects/drone-racing/hero.mp4?v=2' | relative_url }}" type="video/mp4">
   </video>
   <figcaption>The same policy in simulation and on the real quadrotor (the video at the top). <b>Left:</b> in simulation it completes three laps, 12 gates, in 13.9 s. <b>Middle and right:</b> the second real flight, at half speed, from an external camera and from the drone's own camera with the GateNet mask. Placed on the floor about 2 m in front of G1, the drone took off by itself and flew through G1 from the gate mask and IMU alone, with GateNet and the policy running on the Jetson Orin Nano. It touched the gate's top bar 0.82 s after lift-off, and the flight was ended.</figcaption>
 </figure>
