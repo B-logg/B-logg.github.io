@@ -16,6 +16,9 @@ facts:
     value: "Self-built quadrotor, Jetson Orin Nano, Betaflight FC"
   - label: "Input"
     value: "Gate mask, IMU and FC attitude (no position)"
+  - label: "GitHub"
+    value: "github.com/B-logg/E2E-Autonomous-DroneRacing"
+    url: "https://github.com/B-logg/E2E-Autonomous-DroneRacing"
 ---
 
 ## Overview

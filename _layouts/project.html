@@ -10,7 +10,7 @@ layout: projects
     <h1>{{ page.title | escape }}</h1>
     {% if page.subtitle %}<p class="project-lede">{{ page.subtitle | escape }}</p>{% endif %}
     {% if page.facts.size > 0 %}
-    <dl class="project-facts">{% for f in page.facts %}<div><dt>{{ f.label | escape }}</dt><dd>{{ f.value | escape }}</dd></div>{% endfor %}</dl>
+    <dl class="project-facts">{% for f in page.facts %}<div><dt>{{ f.label | escape }}</dt><dd>{% if f.url %}<a href="{{ f.url | escape }}">{{ f.value | escape }}</a>{% else %}{{ f.value | escape }}{% endif %}</dd></div>{% endfor %}</dl>
     {% endif %}
   </header>
   {% if page.hero_video %}
