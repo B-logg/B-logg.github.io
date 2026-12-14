@@ -77,4 +77,3 @@ Reverting to one-shot decoding or to a fixed 2-step gap costs significantly more
 
 - **The hierarchy helps, and two world-model choices drive it.** Iterative low-level decoding and a variable waypoint gap gave the best recipe (54/140); more search did not let the flat planner catch up.
 - **Two bottlenecks remain.** Imagined subgoals are harder to reach than real demonstration waypoints (58% vs. 79%), and imagined futures rank actions worse than real future frames (regret 0.47 vs. 0.32).
-- **Next step.** Gains should now come from better representations rather than planner heuristics, which motivated my next project on [adaptive tokenizers for latent world models]({{ '/projects/adaptive-tokenizer/' | relative_url }}).

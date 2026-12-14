@@ -100,7 +100,6 @@ Regret measures how much worse the selected action is than the best of the same 
 - **Adaptive token counts work.** One world model with a per-image token count matched 256 fixed tokens (28 vs. 30 of 140) at 1.3 s instead of 10.3 s per decision.
 - **A task-aware tokenizer helps further.** It solved the most episodes (36/140), ranked actions best (regret 0.406 → 0.340) and halved the kept tokens' dependence on the robot arm. The gain over the generic adaptive model is a trend (McNemar p = 0.13), so a larger evaluation is the next step.
 - **Low prediction error is not good planning.** Joint end-to-end training made the tokens easier to predict but much worse for choosing actions (5/140), so the tokenizer's training signal must come from the task.
-- **Next steps.** More object-centric token objectives, and learning when to spend tokens directly from planning outcomes rather than from reconstruction error.
 
 <section class="project-details" markdown="1">
 
