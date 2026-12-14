@@ -2,7 +2,7 @@
 title: "Adaptive Tokenizer for Latent World Models"
 subtitle: "A world model that decides, image by image, how many tokens it needs to plan with, and a task-aware tokenizer that makes those few tokens describe the objects that matter."
 order: 2
-keywords: ["Adaptive Tokenization", "World Model", "Efficient Planning", "FlexTok"]
+keywords: ["Adaptive Tokenization", "World Model", "Efficient Planning"]
 card_summary: "Spend tokens only where the scene needs them: the world model chooses how many tokens each image gets, and a task-aware tokenizer focuses them on the objects that matter."
 card_video: /assets/projects/adaptive-tokenizer/card.mp4
 card_poster: /assets/projects/adaptive-tokenizer/card_poster.webp
