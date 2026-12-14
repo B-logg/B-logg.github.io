@@ -1,6 +1,6 @@
 {% include base_path %}
 {% assign p = include.project %}
-<li class="pcard" data-preview="{{ base_path }}{{ p.card_video }}">
+<li class="pcard"{% if p.card_video %} data-preview="{{ base_path }}{{ p.card_video }}"{% endif %}>
   <a class="pcard-link" href="{{ base_path }}{{ p.url }}">
     <div class="pcard-visual" aria-hidden="true"></div>
     <div class="pcard-media" aria-hidden="true" data-poster="{{ base_path }}{{ p.card_poster }}"></div>

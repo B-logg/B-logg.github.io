@@ -20,6 +20,11 @@ layout: projects
     </video>
     {% if page.hero_caption %}<figcaption>{{ page.hero_caption | escape }}</figcaption>{% endif %}
   </figure>
+  {% elsif page.hero_image %}
+  <figure class="project-hero{% if page.hero_narrow %} project-hero--narrow{% endif %}">
+    <img src="{{ base_path }}{{ page.hero_image }}" alt="{{ page.hero_caption | escape }}">
+    {% if page.hero_caption %}<figcaption>{{ page.hero_caption | escape }}</figcaption>{% endif %}
+  </figure>
   {% endif %}
   <div class="project-body">
     {{ content }}
