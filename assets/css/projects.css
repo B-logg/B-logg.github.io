@@ -336,3 +336,14 @@ html[data-theme="dark"] .pchart-svg .inbar.dark { fill: #fff; }
   .pcard-visual, .pcard-media, .pcard-media video, .pcard-link::after, .pcard-more { transition: none; }
   .pcard-media { transform: none; }
 }
+
+/* ---------------- P1 VLA 표: 과제별 성공 수 히트맵 */
+.pchart .vla-table { font-size: 0.76rem; }
+.pchart .vla-table th, .pchart .vla-table td { padding: 6px 6px; color: var(--pc-text); }
+.pchart .vla-table thead th { text-align: center; white-space: nowrap; word-break: keep-all; line-height: 1.25; font-size: 0.7rem; color: var(--pc-text2); }
+.pchart .vla-table thead th:nth-child(-n+2) { text-align: left; text-transform: none; }
+.pchart .vla-table tbody th { text-align: left; font-weight: 700; white-space: nowrap; }
+.pchart .vla-table tbody th i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
+.pchart .vla-table td.cand { text-align: left; white-space: normal; min-width: 200px; color: var(--pc-text2); }
+.pchart .vla-table td.hm { text-align: center; font-weight: 700; min-width: 34px; border-bottom: 2px solid var(--pc-surface); border-left: 2px solid var(--pc-surface); }
+.pchart .vla-table td.tot { text-align: right; font-weight: 700; white-space: nowrap; }

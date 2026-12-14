@@ -77,3 +77,18 @@ Reverting to one-shot decoding or to a fixed 2-step gap costs significantly more
 
 - **The hierarchy helps, and two world-model choices drive it.** Iterative low-level decoding and a variable waypoint gap gave the best recipe (54/140); more search did not let the flat planner catch up.
 - **Two bottlenecks remain.** Imagined subgoals are harder to reach than real demonstration waypoints (58% vs. 79%), and imagined futures rank actions worse than real future frames (regret 0.47 vs. 0.32).
+
+## Additional experiment: VLA-guided planning
+
+Outside the main study, I fine-tuned SmolVLA, a vision-language-action policy, on Franka Kitchen demonstrations and combined it with the world-model planners in several ways: as extra action proposals inside the search, as the only source of candidates for the world model to choose from, and on its own.
+
+{% include project-charts/p1_vla.html %}
+
+{% include project-charts/p1_vla_table.html %}
+
+<figure class="project-media">
+  <img src="{{ '/assets/projects/hierarchical-planning/vla_microwave.webp' | relative_url }}" alt="The same microwave episode with MPPI, MPPI with SmolVLA proposals and SmolVLA alone, at the start, mid-run and final frame" loading="lazy">
+  <figcaption>The same microwave episode with three methods. With random samples, MPPI leaves the door closed; with SmolVLA proposals, and with SmolVLA alone, the robot opens it.</figcaption>
+</figure>
+
+On these tasks the fine-tuned policy alone is the strongest, and the world model is most useful for ranking the policy's proposals rather than for searching from random samples.
