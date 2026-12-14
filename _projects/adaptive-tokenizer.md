@@ -8,7 +8,7 @@ card_video: /assets/projects/adaptive-tokenizer/card.mp4
 card_poster: /assets/projects/adaptive-tokenizer/card_poster.webp
 hero_video: /assets/projects/adaptive-tokenizer/hero.mp4
 hero_poster: /assets/projects/adaptive-tokenizer/hero_poster.webp
-hero_caption: "The same bottom-burner episode planned with 256 fixed tokens (left) and with adaptive token counts (right), replayed in real planning time at 20× speed. The bar shows how many of the 256 available tokens each decision used."
+hero_caption: "One held-out bottom-burner episode, one frame per planning decision, planned with 256 fixed tokens (left) and with our task-aware adaptive tokens (middle); the bar shows how many tokens each decision used. Right: the goal image and the image regions that our kept tokens depend on most at each decision."
 facts:
   - label: "Type"
     value: "Research project"
@@ -85,10 +85,10 @@ Regret measures how much worse the selected action is than the best of the same 
 ### What the kept tokens look at
 
 <figure class="project-media">
-  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/projects/adaptive-tokenizer/focus_steps_poster.webp' | relative_url }}" aria-label="Bottom-burner episode with 256 fixed tokens and with ours; on the right, the goal image and, for each decision, the image regions that the kept tokens depend on most">
-    <source src="{{ '/assets/projects/adaptive-tokenizer/focus_steps.mp4' | relative_url }}" type="video/mp4">
+  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/projects/adaptive-tokenizer/hero_poster.webp' | relative_url }}" aria-label="Bottom-burner episode with 256 fixed tokens and with ours; on the right, the goal image and, for each decision, the image regions that the kept tokens depend on most">
+    <source src="{{ '/assets/projects/adaptive-tokenizer/hero.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>Bottom-burner episode, one frame per decision. Right: the goal image and, for each decision of ours, the image regions that the kept tokens depend on most (occlusion sensitivity; patches covering half of the total sensitivity are shown clearly, the rest faded).</figcaption>
+  <figcaption>The episode shown at the top. "Where ours looks" is computed by occlusion sensitivity at every decision: the patches that account for half of the kept tokens' total sensitivity are shown clearly, and the rest are faded.</figcaption>
 </figure>
 
 {% include project-charts/p2_focus.html %}
