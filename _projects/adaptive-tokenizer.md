@@ -8,7 +8,7 @@ card_video: /assets/projects/adaptive-tokenizer/card.mp4
 card_poster: /assets/projects/adaptive-tokenizer/card_poster.webp
 hero_video: /assets/projects/adaptive-tokenizer/hero.mp4
 hero_poster: /assets/projects/adaptive-tokenizer/hero_poster.webp
-hero_caption: "One held-out bottom-burner episode, one frame per planning decision, planned with 256 fixed tokens (left) and with our task-aware adaptive tokens (middle); the bar shows how many tokens each decision used. Right: the goal image and the image regions that our kept tokens depend on most at each decision."
+hero_caption: "A bottom-burner episode planned with 256 fixed tokens and with our task-aware adaptive tokens, alongside where our tokens look."
 facts:
   - label: "Type"
     value: "Research project"
@@ -88,7 +88,7 @@ Regret measures how much worse the selected action is than the best of the same 
   <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/projects/adaptive-tokenizer/hero_poster.webp' | relative_url }}" aria-label="Bottom-burner episode with 256 fixed tokens and with ours; on the right, the goal image and, for each decision, the image regions that the kept tokens depend on most">
     <source src="{{ '/assets/projects/adaptive-tokenizer/hero.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>The episode shown at the top. "Where ours looks" is computed by occlusion sensitivity at every decision: the patches that account for half of the kept tokens' total sensitivity are shown clearly, and the rest are faded.</figcaption>
+  <figcaption>One held-out bottom-burner episode, one frame per planning decision (the same episode as at the top). <b>Left:</b> the planner with 256 fixed tokens reaches the goal at step 17. <b>Middle:</b> our task-aware adaptive planner reaches it at step 13 while keeping only 16–64 tokens per decision; the bar shows the share of the 256 available tokens. <b>Right:</b> the goal image and, below it, where our kept tokens look at each decision. To compute this, each of the 16 × 16 image patches is occluded in turn, the image is re-encoded, and the change in the kept tokens is measured; the patches that account for half of the total sensitivity are shown clearly and the rest are faded. The focus stays mostly on the robot arm and the burner-knob panel that the task depends on.</figcaption>
 </figure>
 
 {% include project-charts/p2_focus.html %}
