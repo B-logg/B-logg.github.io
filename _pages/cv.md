@@ -110,10 +110,15 @@ redirect_from:
         Hierarchical Planning with Latent World Models for Long-Horizon Manipulation
       </div>
       <div class="cv-subtitle">
-        • Built a hierarchical planner on Franka Kitchen, in which a high-level DINO-WM proposes subgoals and a low-level DINO-WM plans actions to reach them. Compared it against flat planning to study how latent world models can effectively plan complex, long-horizon manipulation tasks.
+        • Applied hierarchical planning in the Franka Kitchen environment and improved the method for complex, long-horizon manipulation tasks.
       </div>
       <div class="cv-subtitle">
-        • Fine-tuned SmolVLA on the same demonstrations to propose actions for the planner, and compared CEM, MPPI, VLA-guided, and VLA-only planning.
+        • Keywords: World Model, Hierarchical Planning, VLA-Guided, Franka Manipulation
+      </div>
+      <div class="cv-link">
+        <a href="{{ '/projects/hierarchical-planning/' | relative_url }}">
+          View Project ↗
+        </a>
       </div>
     </td>
   </tr>
@@ -124,10 +129,15 @@ redirect_from:
         Adaptive Visual Tokenization for Latent World Model Planning
       </div>
       <div class="cv-subtitle">
-        • Trained the CompACT tokenizer jointly with a latent world model on Franka Kitchen for planning, then extended the framework to FlexTok, an adaptive tokenizer that allocates a variable number of tokens to each image.
+        • Applied the CompACT tokenizer (8, 64, and 256 tokens) and adaptive tokenizers such as FlexTok to a world model in the Franka Kitchen environment, and improved them into a planning-aware tokenizer and world model.
       </div>
       <div class="cv-subtitle">
-        • Beyond simply merging the tokenizer and world-model pipelines, designed a new state-probe-based training loss that drives the tokens to encode task-relevant object information, and explored how to focus on the critical regions of each frame at every timestep of a manipulation task while using only as many tokens as needed.
+        • Keywords: World Model, Adaptive Tokenization, Efficient Planning, Franka Manipulation
+      </div>
+      <div class="cv-link">
+        <a href="{{ '/projects/adaptive-tokenizer/' | relative_url }}">
+          View Project ↗
+        </a>
       </div>
     </td>
   </tr>
@@ -135,16 +145,16 @@ redirect_from:
   <tr>
     <td class="cv-content">
       <div class="cv-title">
-        World Model-Based Autonomous Drone Racing with Hierarchical Control
+        World Model-Based End-to-End Autonomous Drone Racing
       </div>
       <div class="cv-subtitle">
-        • Developed a hierarchical racing system in which a DreamerV3 world-model policy maps gate masks and IMU data to thrust and attitude commands, which a commercial flight controller tracks in angle mode.
+        • Developed an autonomous drone racing system in which a DreamerV3 world-model policy maps gate masks and IMU data to thrust and attitude commands that a commercial flight controller tracks, handling perception, planning, and control with a single end-to-end policy rather than separate modules.
       </div>
       <div class="cv-subtitle">
-        • Trained the policy with demonstrations and a staged curriculum in a simulator identified from manual flight logs of our self-built quadrotor, completing three consecutive laps of a split-S track in 79.7% of simulated flights.
+        • Keywords: World Model, End-to-End Control, Autonomous Drone Racing, Sim2Real, ROS2 pipeline
       </div>
       <div class="cv-link">
-        <a href="https://github.com/B-logg/E2E-Autonomous-DroneRacing" target="_blank">
+        <a href="{{ '/projects/drone-racing/' | relative_url }}">
           View Project ↗
         </a>
       </div>
@@ -157,13 +167,13 @@ redirect_from:
         Optimizing VLM Encoding for Efficient Video Question Answering
       </div>
       <div class="cv-subtitle">
-        • Analyzed repetitive image-token processing and the encoding bottleneck in Video Question Answering.
+        • Analyzed redundant image-token processing and stage-wise inference bottlenecks in Video Question Answering across multiple VLM architectures, implemented an optimization algorithm that reduces image-token processing overhead, and validated it under diverse settings.
       </div>
       <div class="cv-subtitle">
-        • Implemented an optimization algorithm to reduce image-token processing overhead and evaluated its effectiveness under various conditions.
+        • Keywords: Vision-language Models, Efficient Inference, Feature Caching, Token Pruning, Video Question Answering
       </div>
       <div class="cv-link">
-        <a href="https://github.com/B-logg/EfficiencyVLM" target="_blank">
+        <a href="{{ '/projects/vlm-encoding/' | relative_url }}">
           View Project ↗
         </a>
       </div>
@@ -173,16 +183,16 @@ redirect_from:
   <tr>
     <td class="cv-content">
       <div class="cv-title">
-        Forest Carbon Stock Estimation via Reasoning Segmentation Using GLaMM
+        Deep Learning-based Forest Carbon Stock Estimation
       </div>
       <div class="cv-subtitle">
-        • Designed an architecture for carbon stock estimation that segments vegetation in aerial and drone imagery and generates textual explanations of the segmentation results.
+        • Designed and validated an architecture that performs tree-species segmentation and stand-level carbon stock estimation from aerial and drone imagery, and designed a model that explains the results in natural language.
       </div>
       <div class="cv-subtitle">
-        • Utilized GLaMM and U-Net, and constructed training data by processing imagery and tree metadata.
+        • Keywords: Reasoning Segmentation, U-Net, Large Multimodal Model, LoRA Fine-tuning, Quantization
       </div>
       <div class="cv-link">
-        <a href="https://github.com/B-logg/Forest-Carbon-Stock-Estimation-via-Reasoning-Segmentation-using-GLaMM" target="_blank">
+        <a href="{{ '/projects/forest-carbon/' | relative_url }}">
           View Project ↗
         </a>
       </div>
@@ -195,13 +205,13 @@ redirect_from:
         Object Detection and Tracking for Precision Landing Guidance of Robotic Aircraft
       </div>
       <div class="cv-subtitle">
-        • Developed the computer vision module for a precision landing system.
+        • Designed a staged detection pipeline for the precision landing system of a VTOL aircraft that detects V-Markers at high altitudes and ArUco markers at low altitudes, and deployed YOLO- and OpenCV-based detection models on a Jetson Orin Nano.
       </div>
       <div class="cv-subtitle">
-        • Designed a staged pipeline for detecting V-Markers at high altitudes and ArUco Markers at low altitudes, and deployed YOLO- and OpenCV-based detection models on a Jetson Orin Nano.
+        • Keywords: Object detection, YOLO11, OpenCV, TensorRT, Edge AI
       </div>
       <div class="cv-link">
-        <a href="https://github.com/B-logg/V_marker_detection" target="_blank">
+        <a href="{{ '/projects/vmarker-landing/' | relative_url }}">
           View Project ↗
         </a>
       </div>
@@ -214,10 +224,10 @@ redirect_from:
         Toxic Comment Detection and Multi-Category Classification
       </div>
       <div class="cv-subtitle">
-        • Developed a model that fine-tunes KLUE-BERT on the UnSmile dataset to classify Korean toxic comments into 11 categories.
+        • Fine-tuned KLUE-BERT on the UnSmile dataset to develop a model that classifies Korean toxic comments into 11 categories, and evaluated its performance on the unseen Korean HateSpeech dataset.
       </div>
       <div class="cv-subtitle">
-        • Compared training configurations and class-wise evaluation metrics, and analyzed prediction results on the unseen Korean HateSpeech dataset.
+        • Keywords: BERT, Multi-label Classification, Fine-tuning
       </div>
       <div class="cv-link">
         <a href="https://github.com/B-logg/Malicious_Comment_Classification" target="_blank">
@@ -233,10 +243,10 @@ redirect_from:
         Academic Planning and Personalized Course Recommendation Platform
       </div>
       <div class="cv-subtitle">
-        • Led backend and AI feature development as the team leader of a five-person project.
+        • Designed and implemented course planning, graduation requirement management, course search and summarization, and personalized course recommendation features, and built a CI/CD pipeline for deployment using AWS and GitHub Actions.
       </div>
       <div class="cv-subtitle">
-        • Designed and implemented course planning, graduation requirement management, lecture search and summarization, and personalized course recommendation features, and built a CI/CD pipeline using AWS and GitHub Actions for deployment.
+        • Keywords: Backend, CI/CD, MySQL, Docker, AWS, Recommendation
       </div>
       <div class="cv-link">
         <a href="https://github.com/B-logg/timeZ" target="_blank">
