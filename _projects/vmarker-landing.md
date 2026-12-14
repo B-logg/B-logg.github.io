@@ -21,24 +21,20 @@ facts:
 
 ## Overview
 
-To land precisely, the VTOL drone has to find its landing markers (V-marker, landing basket, red-cross marker) in its own camera images, on its onboard computer. I developed this detector: starting from YOLO11n and YOLO11s trained on our marker dataset, I converted each to ONNX and to FP16 and INT8 TensorRT engines and measured accuracy, latency and resource use on a Jetson Orin Nano.
+To land precisely, the VTOL drone has to find its landing markers (V-marker, landing basket, red-cross marker) in its own camera images, on its onboard computer. I developed this detector: starting from YOLO11n and YOLO11s trained on our marker dataset, I checked that they run in real time, set up the Jetson Orin Nano, converted each model to ONNX and to FP16 and INT8 TensorRT engines, and measured accuracy, latency and power on the board.
+
+{% include project-charts/p6_flow.html %}
 
 ## Results
 
-<div class="ptable-wrap">
-<table class="ptable">
-  <thead><tr><th>Model</th><th>Precision</th><th>mAP50</th><th>Inference</th><th>End-to-end FPS</th></tr></thead>
-  <tbody>
-    <tr><td>YOLO11n</td><td>PyTorch</td><td>0.995</td><td>34.4 ms</td><td>25.4</td></tr>
-    <tr class="is-ours"><td>YOLO11n</td><td>FP16 TensorRT</td><td>0.993</td><td>20.4 ms</td><td>34.3</td></tr>
-    <tr><td>YOLO11n</td><td>INT8 TensorRT</td><td>0.000</td><td>16.6 ms</td><td>39.5</td></tr>
-    <tr><td>YOLO11s</td><td>PyTorch</td><td>0.995</td><td>33.1 ms</td><td>26.3</td></tr>
-    <tr><td>YOLO11s</td><td>FP16 TensorRT</td><td>0.994</td><td>28.1 ms</td><td>25.4</td></tr>
-    <tr><td>YOLO11s</td><td>INT8 TensorRT</td><td>0.227</td><td>21.7 ms</td><td>30.3</td></tr>
-  </tbody>
-</table>
+{% include project-charts/p6_latency.html %}
+
+<div class="pstats">
+  <div class="pstat"><b>34.3 FPS</b><span>end to end on the Jetson with FP16 YOLO11n, 1.35× the PyTorch model</span></div>
+  <div class="pstat"><b>0.993</b><span>mAP50 kept after FP16 conversion (PyTorch: 0.995)</span></div>
+  <div class="pstat"><b>−28%</b><span>board power, 9.2 → 6.6 W (FP16 vs. PyTorch, YOLO11n)</span></div>
 </div>
 
-Jetson Orin Nano, 640 × 640 input, 100 frames per model; end-to-end includes image decoding, inference and drawing the boxes. **FP16 YOLO11n** keeps the accuracy of the original model while running 1.35× faster end to end. The INT8 engines were faster still but lost their accuracy in this build, so they were not used.
+**FP16 YOLO11n** is the deployable choice: it keeps the original accuracy while running faster and drawing less power. In flight footage, markers mistaken for the landing basket and detections lost in wind remain to be fixed.
 
-A separate ArUco-marker pipeline (camera calibration and live marker pose) was also part of the landing system, developed mainly by a teammate ([aruco-marker-team](https://github.com/B-logg/aruco-marker-team)).
+A separate ArUco-marker pipeline (camera calibration and live marker pose) was also part of the landing system, developed mainly by teammates ([aruco-marker-team](https://github.com/B-logg/aruco-marker-team)).

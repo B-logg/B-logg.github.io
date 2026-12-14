@@ -205,6 +205,8 @@ html[data-theme="dark"] .projects-shell {
 .project-media { margin: 22px 0 26px; }
 .project-media--narrow { max-width: 640px; margin-left: auto; margin-right: auto; }
 .project-hero--narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
+.project-hero--svg { display: block; }
+.pchart.project-hero-svg { width: 100%; box-sizing: border-box; margin: 0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
 .project-media--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 /* key numbers */
@@ -323,6 +325,7 @@ html[data-theme="dark"] .pchart-svg .inbar.dark { fill: #fff; }
   .projects-shell a.pcard-link { min-height: 280px; padding: 22px; }
   .pchart { padding: 14px 12px 10px; overflow-x: auto; }
   .pchart-svg { min-width: 620px; }
+  .pchart.project-hero-svg { padding: 10px; }
   .pchart-head::after { content: "Swipe sideways to see the whole chart \2192"; display: block; margin-top: 6px; color: var(--pc-text2); font-size: 0.72rem; font-style: italic; }
   .project-media--grid { grid-template-columns: 1fr; }
 }
